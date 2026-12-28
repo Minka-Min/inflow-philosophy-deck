@@ -1590,6 +1590,37 @@ html, body { height: 100%; overflow: hidden; background: #05070f; }
 .s7 .fc-lines p { font-size: 13px !important; line-height: 1.4 !important; }
 .s7 .s7-bullets { display: flex; flex-direction: column; gap: 6px; margin-top: 4px !important; padding-top: 0 !important; font-size: 12.5px !important; line-height: 1.4 !important; }
 
+/* Slide 5: MBTI 4-axis gap comparison box */
+.s5-mbti {
+  margin-top: 10px; padding: 10px 14px; border-radius: 16px;
+  background: var(--card); border: 1.5px solid var(--main);
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 7px;
+}
+.s5-mbti-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.s5-mbti-head b { font-size: 13.5px; font-weight: 900; color: var(--accent); }
+.s5-mbti-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.s5-mbti-head em { font-style: normal; opacity: .8; }
+.s5-axes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.s5-axes .ax {
+  border-radius: 12px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--chip); border: 1px solid var(--border);
+}
+.s5-axes .ax small { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+.s5-axes .ax b { font-size: 14px; font-weight: 900; color: var(--text); letter-spacing: -0.02em; }
+.s5-axes .ax b i { font-style: normal; font-weight: 600; color: var(--muted); margin: 0 2px; font-size: 12px; }
+.s5-axes .ax span { font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+.s5-axes .ax.match span { background: rgba(0, 181, 190, .14); color: var(--accent); }
+.s5-axes .ax.diff { border-color: rgba(37, 75, 255, .35); background: rgba(37, 75, 255, .05); }
+.s5-axes .ax.diff span { background: rgba(37, 75, 255, .14); color: var(--blue-text); }
+.s5-mbti-note { font-size: 11.5px; color: var(--muted); line-height: 1.38; font-weight: 600; }
+.s5-mbti-note b { color: var(--text); font-weight: 800; }
+.s5 .s5-callouts { gap: 7px !important; margin-top: 10px !important; }
+.s5 .co { padding: 10px 14px !important; border-radius: 15px !important; }
+.s5 .co-head b { font-size: 16px !important; }
+.s5 .co p { font-size: 13.5px !important; }
+.s5 .s5-pools { margin-top: 9px !important; padding: 8px 12px !important; }
+.s5 .s5-tabs { padding-top: 8px !important; }
+
 /* Slide 6 extra bullets */
 .s6-extra {
   display: grid;
@@ -1882,9 +1913,22 @@ html, body { height: 100%; overflow: hidden; background: #05070f; }
       <div class="s5-body">
         <div class="s5-left">
           <div class="gapbar">
-            <div class="gap-side gl fl" style="--d:.55s"><b>타고난 나</b><span>사주로 본 나 · 원국·오행·기질</span></div>
+            <div class="gap-side gl fl" style="--d:.55s"><b>타고난 나</b><span>사주로 추정한 기질 MBTI · 원국 기반</span></div>
             <div class="gap-mid zf" style="--d:.95s"><i></i><b>GAP</b><i></i></div>
-            <div class="gap-side gr fr" style="--d:.55s"><b>살아온 나</b><span>MBTI로 본 나 · 16유형</span></div>
+            <div class="gap-side gr fr" style="--d:.55s"><b>살아온 나</b><span>현재 내 실제 MBTI · 16유형</span></div>
+          </div>
+          <div class="s5-mbti fu" style="--d:.82s">
+            <div class="s5-mbti-head">
+              <b>4축 갭 비교</b>
+              <span>사주 기질 vs 실제 MBTI · 일치 개수와 유사도(%) 계산 <em>(예시)</em></span>
+            </div>
+            <div class="s5-axes">
+              <div class="ax match"><small>E / I</small><b>E <i>→</i> E</b><span>일치</span></div>
+              <div class="ax match"><small>S / N</small><b>N <i>→</i> N</b><span>일치</span></div>
+              <div class="ax diff"><small>T / F</small><b>T <i>→</i> F</b><span>변화</span></div>
+              <div class="ax diff"><small>J / P</small><b>J <i>→</i> P</b><span>변화</span></div>
+            </div>
+            <p class="s5-mbti-note">달라진 축마다 <b>왜 달라졌을까 · 생긴 강점 · 지칠 때 · 일할 때 팁</b> 4단으로 해석해 드려요.</p>
           </div>
           <div class="s5-callouts">
             <div class="co" data-co="0"><div class="co-head"><span class="co-k">신강약</span><b>신약</b></div><p>“내 기운이 약한 편 · 함께할 때 힘이 나요”</p></div>
@@ -1920,7 +1964,7 @@ html, body { height: 100%; overflow: hidden; background: #05070f; }
           </div>
         </div>
       </div>
-      <div class="nscript">"제 카드 뒷면을 보시면 신강약과 용신이 어려운 말 대신 한 줄로 설명돼요. 앞면은 요약과 캐릭터, 뒷면은 일주 해석과 캐릭터 이야기 — 번갈아 넘기면서 보면 신강약·용신까지 쉽게 읽혀요."</div>
+      <div class="nscript">"핵심 재미 중 하나가 ‘타고난 나’와 ‘살아온 나’ 비교예요. 사주 원국으로 추정한 기질 MBTI와 지금 내 실제 MBTI를 네 축(E/I·S/N·T/F·J/P)으로 비교해 몇 개나 같은지, 유사도는 몇 %인지 보여 주고, 달라진 축마다 왜 달라졌는지와 일할 때 팁까지 풀어 줍니다. 카드 뒷면에는 신강약·용신도 쉬운 한 줄로 설명돼요."</div>
     </section>
 
     <!-- ============ SLIDE 6 · 핵심 기능 ② 팀 궁합 매트릭스 ============ -->
