@@ -2233,7 +2233,38 @@ html, body { height: 100%; overflow: hidden; background: #05070f; }
     <aside class="notes" id="notes"><div class="notes-inner"><div class="notes-k">🎤 발표자 멘트 <span>· N으로 닫기</span></div><div id="notesTxt"></div></div></aside>
   </div>
 </div>
-<script>
+<!-- ============ Centered 사원증 Modal (Slide 08) ============ -->
+  <div class="id-modal" id="idModal" aria-hidden="true">
+    <div class="id-backdrop" id="idBackdrop"></div>
+    <div class="id-stage" role="dialog" aria-modal="true" aria-label="사원증 미리보기">
+      <button type="button" class="id-nav id-prev" id="idPrev" aria-label="이전 캐릭터">‹</button>
+      <div class="id-card" id="idCard">
+        <button type="button" class="id-close" id="idClose" aria-label="닫기">✕</button>
+        <div class="id-lanyard"></div>
+        <div class="id-top">
+          <span class="id-logo">INFLOW 철학관</span>
+          <span class="id-ilju" id="idIlju">甲午 갑오</span>
+        </div>
+        <div class="id-photo">
+          <img id="idImg" src="" alt="캐릭터 사원증 사진">
+        </div>
+        <div class="id-name" id="idName">일단질주</div>
+        <div class="id-tagline" id="idTitle">결정되면 회의 중에 벌써 실행하는 말 사원</div>
+        <div class="id-quote" id="idQuote">“결정됐으면 바로 하죠, 뭐.”</div>
+        <div class="id-info">
+          <div><small>부서</small><b id="idDept">선빵개발팀</b></div>
+          <div><small>직급</small><b id="idRank">사원</b></div>
+          <div><small>피규어 포인트</small><b id="idDetail">바쁘게 내딛는 발걸음</b></div>
+          <div><small>소품</small><b id="idProp">문 · 서류 · 헤드폰</b></div>
+        </div>
+        <div class="id-barcode" aria-hidden="true"></div>
+        <div class="id-foot">INFLOW PHILOSOPHY LAB · ID CARD</div>
+      </div>
+      <button type="button" class="id-nav id-next" id="idNext" aria-label="다음 캐릭터">›</button>
+    </div>
+  </div>
+
+  <script>
 /* ============================================================
    INFLOW 철학관 — 인터랙티브 웹 슬라이드 엔진
    키보드: ←/→/Space 이동 · N 발표자 멘트 · T 테마 · R 다시 재생 · F 전체 화면
@@ -2668,37 +2699,5 @@ html, body { height: 100%; overflow: hidden; background: #05070f; }
 })();
 
 </script>
-
-  <!-- ============ Centered 사원증 Modal (Slide 08) ============ -->
-  <div class="id-modal" id="idModal" aria-hidden="true">
-    <div class="id-backdrop" id="idBackdrop"></div>
-    <div class="id-stage" role="dialog" aria-modal="true" aria-label="사원증 미리보기">
-      <button type="button" class="id-nav id-prev" id="idPrev" aria-label="이전 캐릭터">‹</button>
-      <div class="id-card" id="idCard">
-        <button type="button" class="id-close" id="idClose" aria-label="닫기">✕</button>
-        <div class="id-lanyard"></div>
-        <div class="id-top">
-          <span class="id-logo">INFLOW 철학관</span>
-          <span class="id-ilju" id="idIlju">甲午 갑오</span>
-        </div>
-        <div class="id-photo">
-          <img id="idImg" src="" alt="캐릭터 사원증 사진">
-        </div>
-        <div class="id-name" id="idName">일단질주</div>
-        <div class="id-tagline" id="idTitle">결정되면 회의 중에 벌써 실행하는 말 사원</div>
-        <div class="id-quote" id="idQuote">“결정됐으면 바로 하죠, 뭐.”</div>
-        <div class="id-info">
-          <div><small>부서</small><b id="idDept">선빵개발팀</b></div>
-          <div><small>직급</small><b id="idRank">사원</b></div>
-          <div><small>피규어 포인트</small><b id="idDetail">바쁘게 내딛는 발걸음</b></div>
-          <div><small>소품</small><b id="idProp">문 · 서류 · 헤드폰</b></div>
-        </div>
-        <div class="id-barcode" aria-hidden="true"></div>
-        <div class="id-foot">INFLOW PHILOSOPHY LAB · ID CARD</div>
-      </div>
-      <button type="button" class="id-nav id-next" id="idNext" aria-label="다음 캐릭터">›</button>
-    </div>
-  </div>
-
 </body>
 </html>
